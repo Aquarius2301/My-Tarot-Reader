@@ -58,8 +58,8 @@ public class CreatePaymentCommandHandlerTests
             Options.Create(
                 new PayOsSetting
                 {
-                    ReturnUrl = "https://example.com/success",
-                    CancelUrl = "https://example.com/cancel",
+                    ReturnUrl = "https://example.com/shop/checkout/",
+                    CancelUrl = "https://example.com/shop/checkout",
                 }
             ),
             payOs.Object
@@ -157,6 +157,31 @@ public class CreatePaymentCommandHandlerTests
 
         // Assert
         VerifyPayOsWithAmount(payOs, PackagePrice);
+    }
+
+    [Fact]
+    public async Task CreatePayment_ExistingPackage_PassesReturnAndCancelUrlsWithOrderIdPath()
+    {
+        // Arrange
+        var (sut, db, payOs) = CreateSut();
+        SeedPackage(db, "pack-10");
+
+        // Act
+        await sut.Handle(new CreatePaymentCommand(Guid.NewGuid(), "pack-10"), CancellationToken.None);
+
+        // Assert
+        var orderId = db.PaymentOrders.Should().ContainSingle().Subject.Id;
+        var expectedUrl = $"https://example.com/shop/checkout/{orderId}";
+        payOs.Verify(
+            p =>
+                p.CreatePaymentLinkAsync(
+                    It.Is<CreatePaymentLinkRequest>(r =>
+                        r.ReturnUrl == expectedUrl && r.CancelUrl == expectedUrl
+                    ),
+                    It.IsAny<CancellationToken>()
+                ),
+            Times.Once()
+        );
     }
 
     [Fact]

@@ -191,5 +191,5 @@ Full conventions live in `.agent/skills/frontend-react-architecture/SKILL.md` â€
 ## Known gaps
 
 - **Admin UI is not wired up.** `WEB_URL` defines `/admin`, `/admin/statistics`, `/admin/shop-packages` and `/admin/ai-tarot-settings`, and `api/admin.api.ts`, `api/shopAdmin.api.ts`, `api/aiTarotAdmin.api.ts` plus their hooks/types exist â€” but `pages/admin/` is empty, `AppGate` declares no admin routes, and `AdminLayout` is only used to render the 404 page for admin users.
-- The shop's PayOS `ReturnUrl` / `CancelUrl` in `Backend/src/Api/appsettings.json` are still placeholders; the frontend doesn't rely on them (it opens `checkoutUrl` in a new tab and polls `GET /api/shop/orders/{id}`), but they must be set to real URLs before PayOS redirects are used.
+- The shop's PayOS `ReturnUrl` / `CancelUrl` point at the checkout route (`/shop/checkout`); the backend appends the order id as a path segment, so PayOS redirects land on `/shop/checkout/{orderId}` and the existing checkout page shows the paid/failed result. The page still polls `GET /api/shop/orders/{id}`, so the return redirect is a convenience rather than the source of truth.
 - No `env.d.ts`, so `import.meta.env.VITE_*` names are not type-checked (see [Configuration](#configuration)).

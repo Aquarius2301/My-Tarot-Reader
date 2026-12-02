@@ -130,8 +130,8 @@ Configuration lives in `src/Api/appsettings.json` (placeholders in the repo — 
 | `PayOs:PartnerCode`                    | Optional PayOS partner code                                                                        | `""`                                                                                             |
 | `PayOs:BaseUrl`                        | Base URL of the PayOS merchant API                                                                 | `https://api-merchant.payos.vn`                                                                  |
 | `PayOs:WebhookUrl`                     | Public URL of the payment webhook registered with PayOS                                            | `https://your-api-domain.example/api/shop/webhook/payos`                                         |
-| `PayOs:ReturnUrl`                      | Frontend URL the buyer returns to after a successful payment                                       | `https://your-frontend-domain.example/shop/payment/result`                                       |
-| `PayOs:CancelUrl`                      | Frontend URL the buyer returns to after cancelling a payment                                       | `https://your-frontend-domain.example/shop/payment/cancel`                                       |
+| `PayOs:ReturnUrl`                      | Frontend checkout URL PayOS redirects to after payment; the order id is appended as a path segment (`/shop/checkout/{orderId}`) | `https://your-frontend-domain.example/shop/checkout`                                             |
+| `PayOs:CancelUrl`                      | Frontend checkout URL PayOS redirects to after cancelling; the order id is appended as a path segment (`/shop/checkout/{orderId}`) | `https://your-frontend-domain.example/shop/checkout`                                          |
 
 When the `PayOs` settings values are left empty, the PayOS client falls back to the `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` and `PAYOS_PARTNER_CODE` environment variables.
 
@@ -237,8 +237,8 @@ Delete the `A__B` variables the file replaces in the same save, so the service n
     "PartnerCode": "",
     "BaseUrl": "https://api-merchant.payos.vn",
     "WebhookUrl": "https://your-api-domain.example/api/shop/webhook/payos",
-    "ReturnUrl": "https://your-frontend-domain.example/shop/payment/result",
-    "CancelUrl": "https://your-frontend-domain.example/shop/payment/cancel"
+    "ReturnUrl": "https://your-frontend-domain.example/shop/checkout",
+    "CancelUrl": "https://your-frontend-domain.example/shop/checkout"
   }
 }
 ```

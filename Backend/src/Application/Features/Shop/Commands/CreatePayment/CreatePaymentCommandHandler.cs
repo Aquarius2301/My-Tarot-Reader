@@ -59,8 +59,8 @@ public class CreatePaymentCommandHandler(
                     OrderCode = orderCode,
                     Amount = package.Price,
                     Description = $"Buy {package.RedCoins} coins",
-                    ReturnUrl = AppendOrderCode(_payOsSetting.ReturnUrl, orderCode),
-                    CancelUrl = AppendOrderCode(_payOsSetting.CancelUrl, orderCode),
+                    ReturnUrl = AppendOrderId(_payOsSetting.ReturnUrl, paymentOrder.Id),
+                    CancelUrl = AppendOrderId(_payOsSetting.CancelUrl, paymentOrder.Id),
                     Items =
                     [
                         new PaymentLinkItem
@@ -101,9 +101,12 @@ public class CreatePaymentCommandHandler(
         );
     }
 
-    /// <summary>Appends the order code to a return/cancel url as a query parameter.</summary>
-    private static string AppendOrderCode(string url, long orderCode) =>
-        string.IsNullOrEmpty(url)
-            ? url
-            : $"{url}{(url.Contains('?') ? '&' : '?')}orderCode={orderCode}";
+    /// <summary>Appends the payment order id to a return/cancel url as a path segment.</summary>
+    /// <remarks>
+    /// PayOS redirects the buyer straight back to the shop checkout page, so the url must
+    /// end with the order id path segment (<c>/shop/checkout/{orderId}</c>) for the SPA route
+    /// to resolve. PayOS adds its own query parameters (eg <c>orderCode</c>) on top.
+    /// </remarks>
+    private static string AppendOrderId(string url, Guid orderId) =>
+        string.IsNullOrEmpty(url) ? url : $"{url.TrimEnd('/')}/{orderId}";
 }
