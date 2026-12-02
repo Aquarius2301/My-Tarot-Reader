@@ -1,7 +1,9 @@
 using FluentAssertions;
+using Microsoft.Extensions.Options;
 using Moq;
 using MyTarotReader.Application.Common.Time;
 using MyTarotReader.Application.Features.Streak;
+using MyTarotReader.Application.Settings;
 using StreakEntity = MyTarotReader.Domain.Entities.Streak;
 using MyTarotReader.Infrastructure.Persistence;
 using MyTarotReader.UnitTest.Common;
@@ -13,14 +15,25 @@ public class GetStreakQueryHandlerTests
 {
     private static GetStreakQueryHandler CreateSut(
         AppDbContext db,
-        DateTimeOffset? fixedVietnamNow = null)
+        DateTimeOffset? fixedVietnamNow = null,
+        StreakSetting? streakSetting = null)
     {
         var timeProviderMock = new Mock<ITimeProvider>();
         timeProviderMock
             .Setup(t => t.GetVietnamNow())
             .Returns(fixedVietnamNow ?? DateTimeOffset.UtcNow);
 
-        return new GetStreakQueryHandler(db, timeProviderMock.Object);
+        return new GetStreakQueryHandler(
+            db,
+            timeProviderMock.Object,
+            Options.Create(
+                streakSetting
+                    ?? new StreakSetting
+                    {
+                        DailyCheckInRewards = [1, 1, 1, 1, 2, 2, 3],
+                    }
+            )
+        );
     }
 
     private static StreakEntity SeedStreak(
@@ -63,8 +76,33 @@ public class GetStreakQueryHandlerTests
         result.CurrentStreak.Should().Be(0);
         result.CycleDay.Should().Be(0);
         result.LongestStreak.Should().Be(0);
+        result.CycleLength.Should().Be(7);
+        result.TodayReward.Should().Be(1);
+        result.NextReward.Should().Be(1);
         result.IsSaverUsed.Should().BeFalse();
         result.IsCheckedInToday.Should().BeFalse();
+    }
+
+    [Fact]
+    public async Task GetStreak_UsesRewardScheduleForCycleLengthAndRewards()
+    {
+        // Arrange
+        var userId = Guid.NewGuid();
+        var db = TestDbContextFactory.Create();
+        var vietnamNow = new DateTimeOffset(2026, 10, 22, 10, 0, 0, TimeSpan.Zero);
+        var settings = new StreakSetting
+        {
+            DailyCheckInRewards = [10, 20, 30],
+        };
+        var sut = CreateSut(db, vietnamNow, settings);
+
+        // Act
+        var result = await sut.Handle(new GetStreakQuery(userId), CancellationToken.None);
+
+        // Assert
+        result.CycleLength.Should().Be(3);
+        result.TodayReward.Should().Be(10);
+        result.NextReward.Should().Be(20);
     }
 
     [Fact]
@@ -84,6 +122,8 @@ public class GetStreakQueryHandlerTests
         result.IsCheckedInToday.Should().BeTrue();
         result.CurrentStreak.Should().Be(5);
         result.CycleDay.Should().Be(4);
+        result.TodayReward.Should().Be(1);
+        result.NextReward.Should().Be(2);
     }
 
     [Fact]
@@ -104,6 +144,8 @@ public class GetStreakQueryHandlerTests
         result.IsCheckedInToday.Should().BeFalse();
         result.CurrentStreak.Should().Be(5);
         result.CycleDay.Should().Be(4);
+        result.TodayReward.Should().Be(2);
+        result.NextReward.Should().Be(2);
     }
 
     [Fact]

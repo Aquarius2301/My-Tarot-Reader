@@ -1,14 +1,20 @@
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using MyTarotReader.Application.Common.Time;
 using MyTarotReader.Application.Persistence;
-using StreakEntity = MyTarotReader.Domain.Entities.Streak;
+using MyTarotReader.Application.Settings;
 
 namespace MyTarotReader.Application.Features.Streak;
 
-public class GetStreakQueryHandler(IAppDbContext context, ITimeProvider timeProvider)
-    : IRequestHandler<GetStreakQuery, GetStreakResult>
+public class GetStreakQueryHandler(
+    IAppDbContext context,
+    ITimeProvider timeProvider,
+    IOptions<StreakSetting> streakOptions
+) : IRequestHandler<GetStreakQuery, GetStreakResult>
 {
+    private readonly StreakSetting _streakSetting = streakOptions.Value;
+
     public async Task<GetStreakResult> Handle(
         GetStreakQuery request,
         CancellationToken cancellationToken
@@ -21,6 +27,8 @@ public class GetStreakQueryHandler(IAppDbContext context, ITimeProvider timeProv
             .Streaks.AsNoTracking()
             .FirstOrDefaultAsync(s => s.UserId == request.UserId, cancellationToken);
 
+        var cycleLength = _streakSetting.DailyCheckInRewards.Count;
+
         // New user - return defaults without any streak logic
         if (streak == null)
         {
@@ -28,6 +36,9 @@ public class GetStreakQueryHandler(IAppDbContext context, ITimeProvider timeProv
                 CycleDay: 0,
                 CurrentStreak: 0,
                 LongestStreak: 0,
+                CycleLength: cycleLength,
+                TodayReward: GetRewardForCycleDay(1),
+                NextReward: GetRewardForCycleDay(2),
                 IsSaverUsed: false,
                 IsCheckedInToday: false
             );
@@ -105,12 +116,29 @@ public class GetStreakQueryHandler(IAppDbContext context, ITimeProvider timeProv
                 break;
         }
 
+        var currentOrUpcomingCycleDay = isCheckedInToday ? cycleDay : cycleDay + 1;
+
         return new GetStreakResult(
             CycleDay: cycleDay,
             CurrentStreak: currentStreak,
             LongestStreak: streak.LongestStreak,
+            CycleLength: cycleLength,
+            TodayReward: GetRewardForCycleDay(currentOrUpcomingCycleDay),
+            NextReward: GetRewardForCycleDay(currentOrUpcomingCycleDay + 1),
             IsSaverUsed: isSaverUsedForDisplay,
             IsCheckedInToday: isCheckedInToday
         );
+    }
+
+    private int GetRewardForCycleDay(int cycleDay)
+    {
+        var rewards = _streakSetting.DailyCheckInRewards;
+        if (rewards.Count == 0)
+        {
+            return 0;
+        }
+
+        var index = ((cycleDay - 1) % rewards.Count + rewards.Count) % rewards.Count;
+        return rewards[index];
     }
 }

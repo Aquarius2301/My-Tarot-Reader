@@ -31,7 +31,6 @@ public class CheckInCommandHandlerTests
 
         var settings = streakSetting ?? new StreakSetting
         {
-            CycleDays = 7,
             DailyCheckInRewards = new List<int> { 1, 1, 1, 1, 2, 2, 3 }
         };
         var optionsMock = new Mock<Microsoft.Extensions.Options.IOptions<StreakSetting>>();
@@ -124,7 +123,7 @@ public class CheckInCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_Gap1_CycleDayWrapsTo1AfterCycleDays()
+    public async Task Handle_Gap1_CycleDayWrapsTo1AfterLastCycleDay()
     {
         // Arrange
         var userId = Guid.NewGuid();
@@ -357,7 +356,6 @@ public class CheckInCommandHandlerTests
         
         var customSetting = new StreakSetting
         {
-            CycleDays = 7,
             DailyCheckInRewards = new List<int> { 1, 1, 1, 1, 2, 2, 3 }
         };
         

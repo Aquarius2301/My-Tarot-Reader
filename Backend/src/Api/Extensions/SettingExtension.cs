@@ -20,7 +20,14 @@ public static class SettingExtension
         services.Configure<GeminiSetting>(configuration.GetSection("Gemini"));
         services.Configure<TokenCleanupSetting>(configuration.GetSection("TokenCleanup"));
         services.Configure<WalletSetting>(configuration.GetSection("Wallet"));
-        services.Configure<StreakSetting>(configuration.GetSection("Streak"));
+        services
+            .AddOptions<StreakSetting>()
+            .Bind(configuration.GetSection("Streak"))
+            .Validate(
+                setting => setting.DailyCheckInRewards.Count > 0,
+                "Streak:DailyCheckInRewards must contain at least one reward."
+            )
+            .ValidateOnStart();
         services.Configure<EmailSetting>(configuration.GetSection("Email"));
         services.Configure<DevAuthSetting>(configuration.GetSection("DevAuth"));
         services.Configure<PayOsSetting>(configuration.GetSection("PayOs"));

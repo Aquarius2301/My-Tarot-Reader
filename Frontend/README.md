@@ -42,7 +42,7 @@ src/
 │   ├── ResponsiveModal/
 │   ├── Tarot/               # TarotCard + TarotDeck (fan spread, shuffle, select, deal)
 │   └── TarotMeaningCard/
-├── constants/               # as-const data + helpers (common, theme, language, tarot, aiDeepTarot, streak, wallet)
+├── constants/               # as-const data + helpers (common, theme, language, tarot, aiDeepTarot, wallet)
 ├── hooks/
 │   ├── api/                 # TanStack Query hooks + hierarchical query keys (queryKey.ts)
 │   ├── custom/              # generic hooks (useRouteTitle)
