@@ -106,8 +106,9 @@ npm run dev     # start the Vite dev server → http://localhost:5173
 Production-like build & preview:
 
 ```bash
-npm run build   # type-check (tsc -b) + production build → dist/
-npm run preview # serve the dist/ build locally
+npm run build          # type-check (tsc -b) + production build → dist/
+npm run build:analyze  # build + open stats.html bundle report
+npm run preview        # serve the dist/ build locally
 ```
 
 Linting:
