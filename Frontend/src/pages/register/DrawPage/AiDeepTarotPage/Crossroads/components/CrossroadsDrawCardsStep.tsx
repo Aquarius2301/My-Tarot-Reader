@@ -54,7 +54,7 @@ export default function CrossroadsDrawCardsStep({
       },
       {
         onSuccess: (result) => {
-          navigate(`${WEB_URL.aiDeepTarotResult}/${result.id}`);
+          navigate(`${WEB_URL.aiDeepTarotResult}/${result}`);
         },
         onError: (error) => {
           message.error(getErrorMessage(error));
@@ -98,10 +98,7 @@ export default function CrossroadsDrawCardsStep({
       </Flex>
 
       {isPending && (
-        <Spin
-          fullscreen
-          description={t("page.aiDeepTarot.common.saving")}
-        />
+        <Spin fullscreen description={t("page.aiDeepTarot.common.saving")} />
       )}
     </div>
   );
