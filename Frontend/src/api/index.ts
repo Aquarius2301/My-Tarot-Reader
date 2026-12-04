@@ -4,6 +4,7 @@ export * from "./aiTarot.api";
 export * from "./aiTarotAdmin.api";
 export * from "./aiDeepTarot.api";
 export * from "./streak.api";
+export * from "./liveFeed.api";
 export * from "./wallet.api";
 export * from "./shop.api";
 export * from "./shopAdmin.api";

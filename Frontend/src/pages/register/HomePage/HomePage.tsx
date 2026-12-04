@@ -1,5 +1,5 @@
 import { Col, Row } from "antd";
-import { HomeHero, StreakCard } from "./components";
+import { HomeHero, LiveFeedCard, StreakCard } from "./components";
 
 export default function HomePage() {
   return (
@@ -9,6 +9,9 @@ export default function HomePage() {
       </Col>
       <Col xs={24} lg={12}>
         <StreakCard />
+      </Col>
+      <Col xs={24}>
+        <LiveFeedCard />
       </Col>
     </Row>
   );

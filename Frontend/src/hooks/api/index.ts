@@ -5,6 +5,7 @@ export * from "./aiTarot.hooks";
 export * from "./aiTarotAdmin.hooks";
 export * from "./aiDeepTarot.hooks";
 export * from "./streak.hooks";
+export * from "./liveFeed.hooks";
 export * from "./wallet.hooks";
 export * from "./shop.hooks";
 export * from "./shopAdmin.hooks";

@@ -18,3 +18,15 @@ export const PAYMENT_ORDER_STATUS = [
 ] as const;
 
 export type PaymentOrderStatus = (typeof PAYMENT_ORDER_STATUS)[number];
+
+/**
+ * Anonymous activity types shown in the live feed, matching the backend
+ * `activityType` values.
+ */
+export const LIVE_FEED_ACTIVITY_TYPE = [
+  "tarot_draw",
+  "ai_tarot",
+  "ai_deep_tarot",
+] as const;
+
+export type LiveFeedActivityType = (typeof LIVE_FEED_ACTIVITY_TYPE)[number];

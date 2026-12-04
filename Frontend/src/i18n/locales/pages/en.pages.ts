@@ -43,6 +43,14 @@ export const enPages = {
       streakDay5: "Day 5",
       streakDay6: "Day 6",
       streakDay7: "Day 7",
+      liveFeedTitle: "Live feed",
+      liveFeedEmpty: "No recent activity yet.",
+      liveFeedDraw: "Someone just drew a Tarot card.",
+      liveFeedDrawWithCard: "Someone just drew {{card}} ({{orientation}}).",
+      liveFeedAiTarot: "Someone just completed an AI Tarot reading.",
+      liveFeedDeepTarot: "Someone just completed an AI Deep Tarot reading.",
+      liveFeedDeepTarotWithSpread:
+        "Someone just completed an AI Deep Tarot reading: {{spread}}.",
     },
     tarot: {
       parentTitle: "Draw Tarot cards",
