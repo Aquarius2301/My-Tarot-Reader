@@ -45,6 +45,32 @@ export function convertISOToDate(
 }
 
 /**
+ * Formats an ISO timestamp as a localized relative time (e.g. "5 minutes ago").
+ * @param isoString the iso string to compare with the current time
+ * @param locale the language locale to use for formatting
+ * @returns the relative time string
+ */
+export function getRelativeTime(isoString: string, locale: string): string {
+  const diffMs = new Date(isoString).getTime() - Date.now();
+  const absMs = Math.abs(diffMs);
+  const formatter = new Intl.RelativeTimeFormat(locale, { numeric: "auto" });
+
+  if (absMs < 60_000) return formatter.format(Math.round(diffMs / 1000), "second");
+  if (absMs < 3_600_000)
+    return formatter.format(Math.round(diffMs / 60_000), "minute");
+  if (absMs < 86_400_000)
+    return formatter.format(Math.round(diffMs / 3_600_000), "hour");
+  if (absMs < 2_592_000_000)
+    return formatter.format(Math.round(diffMs / 86_400_000), "day");
+  if (absMs < 31_536_000_000)
+    return formatter.format(
+      Math.round(diffMs / 2_592_000_000),
+      "month",
+    );
+  return formatter.format(Math.round(diffMs / 31_536_000_000), "year");
+}
+
+/**
  * Returns the number of full days remaining until 00:00 on the 1st of the
  * next month according to Vietnam time (UTC+7). Used as the countdown until
  * the streak saver resets.

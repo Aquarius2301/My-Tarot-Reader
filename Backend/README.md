@@ -119,8 +119,7 @@ Configuration lives in `src/Api/appsettings.json` (placeholders in the repo — 
 | `TokenCleanup:IntervalMinutes`         | Interval for expiring-token cleanup job                                                            | `60`                                                                                             |
 | `Wallet:InitialWhiteCoins`             | New-user starting white coins                                                                      | `5`                                                                                              |
 | `Wallet:ExpireDays`                    | White coin batch expiry in days                                                                    | `30`                                                                                             |
-| `Streak:CycleDays`                     | Days in a check-in streak cycle                                                                    | `7`                                                                                              |
-| `Streak:DailyCheckInRewards`           | Coins per day in the cycle                                                                         | `[1, 1, 1, 1, 2, 2, 3]`                                                                          |
+| `Streak:DailyCheckInRewards`           | Coins per day; the number of entries also defines the cycle length                                 | `[1, 1, 1, 1, 2, 2, 3]`                                                                          |
 | `Email:ApiKey`                         | Resend API key — secret, never committed                                                           | `re_YOUR_API_KEY`                                                                                |
 | `Email:Endpoint`                       | Resend API base URL                                                                                | `https://api.resend.com`                                                                         |
 | `Email:FromAddress` / `Email:FromName` | Sender identity (the domain must be verified in Resend)                                            | `you@your-domain.com` / `My Tarot Reader`                                                        |
@@ -130,8 +129,8 @@ Configuration lives in `src/Api/appsettings.json` (placeholders in the repo — 
 | `PayOs:PartnerCode`                    | Optional PayOS partner code                                                                        | `""`                                                                                             |
 | `PayOs:BaseUrl`                        | Base URL of the PayOS merchant API                                                                 | `https://api-merchant.payos.vn`                                                                  |
 | `PayOs:WebhookUrl`                     | Public URL of the payment webhook registered with PayOS                                            | `https://your-api-domain.example/api/shop/webhook/payos`                                         |
-| `PayOs:ReturnUrl`                      | Frontend URL the buyer returns to after a successful payment                                       | `https://your-frontend-domain.example/shop/payment/result`                                       |
-| `PayOs:CancelUrl`                      | Frontend URL the buyer returns to after cancelling a payment                                       | `https://your-frontend-domain.example/shop/payment/cancel`                                       |
+| `PayOs:ReturnUrl`                      | Frontend checkout URL PayOS redirects to after payment; the order id is appended as a path segment (`/shop/checkout/{orderId}`) | `https://your-frontend-domain.example/shop/checkout`                                             |
+| `PayOs:CancelUrl`                      | Frontend checkout URL PayOS redirects to after cancelling; the order id is appended as a path segment (`/shop/checkout/{orderId}`) | `https://your-frontend-domain.example/shop/checkout`                                          |
 
 When the `PayOs` settings values are left empty, the PayOS client falls back to the `PAYOS_CLIENT_ID`, `PAYOS_API_KEY`, `PAYOS_CHECKSUM_KEY` and `PAYOS_PARTNER_CODE` environment variables.
 
@@ -222,7 +221,7 @@ Delete the `A__B` variables the file replaces in the same save, so the service n
   },
   "TokenCleanup": { "IntervalMinutes": 60 },
   "Wallet": { "InitialWhiteCoins": 5, "ExpireDays": 30 },
-  "Streak": { "CycleDays": 7, "DailyCheckInRewards": [1, 1, 1, 1, 2, 2, 3] },
+  "Streak": { "DailyCheckInRewards": [1, 1, 1, 1, 2, 2, 3] },
   "AiTarot": { "Costs": { "3": 2, "5": 3, "7": 4, "10": 5 } },
   "Email": {
     "ApiKey": "re_YOUR_API_KEY",
@@ -237,8 +236,8 @@ Delete the `A__B` variables the file replaces in the same save, so the service n
     "PartnerCode": "",
     "BaseUrl": "https://api-merchant.payos.vn",
     "WebhookUrl": "https://your-api-domain.example/api/shop/webhook/payos",
-    "ReturnUrl": "https://your-frontend-domain.example/shop/payment/result",
-    "CancelUrl": "https://your-frontend-domain.example/shop/payment/cancel"
+    "ReturnUrl": "https://your-frontend-domain.example/shop/checkout",
+    "CancelUrl": "https://your-frontend-domain.example/shop/checkout"
   }
 }
 ```
@@ -304,8 +303,9 @@ The API runs at **http://localhost:5271** and Swagger UI at **http://localhost:5
 | `POST`         | `api/auth/refresh`                 | Rotate access token                                                                                                                              | Cookie |
 | `POST`         | `api/auth/logout`                  | Logout, revoke tokens                                                                                                                            | Cookie |
 | `GET`          | `api/auth/me`                      | Current user                                                                                                                                     | JWT    |
-| `GET`          | `api/streak`                       | Current streak & check-in status                                                                                                                 | JWT    |
+| `GET`          | `api/streak`                       | Current streak, cycle length, rewards & check-in status                                                                                                                 | JWT    |
 | `PUT`          | `api/streak/checkin`               | Daily check-in, grant coins                                                                                                                      | JWT    |
+| `GET`          | `api/live-feed`                    | Recent anonymous activity: drawn card/orientation and deep-tarot spread only (`?limit=`, default 10, max 20)                                      | JWT    |
 | `GET`          | `api/tarot/draw`                   | Last drawn card (auth)                                                                                                                           | JWT    |
 | `POST`         | `api/tarot/draw`                   | Draw a card (auth)                                                                                                                               | JWT    |
 | `GET`          | `api/tarot/guest-draw`             | Last drawn card (guest)                                                                                                                          | Public |

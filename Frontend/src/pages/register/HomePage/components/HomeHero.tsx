@@ -15,14 +15,16 @@ export function HomeHero() {
   const isMobile = screens.lg === false;
 
   return (
-    <Card style={{ marginBottom: 16, padding: isMobile ? 16 : 32 }}>
-      <Flex vertical align={isMobile ? "start" : "center"}>
-        <Title
-          level={isMobile ? 2 : 1}
-          style={{
-            marginBottom: 8,
-          }}
-        >
+    <Card
+      style={{ height: "100%", padding: isMobile ? token.padding : token.paddingLG }}
+    >
+      <Flex
+        vertical
+        align="flex-start"
+        justify="center"
+        style={{ minHeight: isMobile ? 0 : 280 }}
+      >
+        <Title level={2} style={{ marginBottom: 8 }}>
           {t("page.home.heroTitle")}
         </Title>
         <Title
@@ -30,15 +32,25 @@ export function HomeHero() {
           style={{
             color: token.colorPrimary,
             marginTop: 0,
+            marginBottom: token.marginMD,
           }}
         >
           {t("page.home.heroTitleHighlight")}
         </Title>
-        <Text type="secondary">{t("page.home.heroDescription")}</Text>
         <Text
-          type="secondary"
           style={{
-            marginBottom: 16,
+            marginBottom: 8,
+            color: token.colorText,
+            opacity: 0.8,
+          }}
+        >
+          {t("page.home.heroDescription")}
+        </Text>
+        <Text
+          style={{
+            marginBottom: token.marginLG,
+            color: token.colorText,
+            opacity: 0.8,
           }}
         >
           {t("page.home.heroDescription2")}

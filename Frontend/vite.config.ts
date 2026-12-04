@@ -4,10 +4,12 @@ import { defineConfig } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
-    visualizer({ open: true, gzipSize: true, filename: "stats.html" }),
+    ...(mode === "analyze"
+      ? [visualizer({ open: true, gzipSize: true, filename: "stats.html" })]
+      : []),
   ],
   resolve: {
     alias: {
@@ -42,4 +44,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

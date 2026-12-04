@@ -17,6 +17,9 @@ export const API_URL = {
     getStreak: "/api/streak",
     checkIn: "/api/streak/checkin",
   },
+  liveFeed: {
+    getRecent: "/api/live-feed",
+  },
   aiTarot: {
     create: "/api/aiTarot",
     settings: "/api/aiTarot/settings",

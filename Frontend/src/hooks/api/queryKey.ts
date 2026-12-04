@@ -20,6 +20,13 @@ export const GET_ALL_READING_QUERY_KEY = [
 export const STREAK_QUERY_KEY = ["streak"] as const;
 export const GET_STREAK_QUERY_KEY = [...STREAK_QUERY_KEY, "getStreak"] as const;
 
+// liveFeed.hooks.ts
+export const LIVE_FEED_QUERY_KEY = ["liveFeed"] as const;
+export const GET_LIVE_FEED_QUERY_KEY = [
+  ...LIVE_FEED_QUERY_KEY,
+  "getRecent",
+] as const;
+
 // aiTarot.hooks.ts
 export const AI_TAROT_QUERY_KEY = ["aiTarot"] as const;
 export const GET_AI_TAROT_SETTINGS_QUERY_KEY = [

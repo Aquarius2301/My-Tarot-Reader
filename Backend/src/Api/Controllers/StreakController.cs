@@ -16,9 +16,10 @@ public class StreakController(IMediator mediator) : ControllerBase
     /// Retrieves the current streak information for the authenticated user.
     /// </summary>
     /// <remarks>
-    /// Returns the cycle day (0-6), current and longest streak, whether the streak
-    /// saver is still unused this month, and whether the user already checked in today.
-    /// Returns default values (all zero/false) when the user has no streak yet.
+    /// Returns the cycle day, cycle length, current and longest streak, today's reward,
+    /// the next reward, whether the streak saver is still unused this month, and whether
+    /// the user already checked in today. Returns default streak values when the user has
+    /// no streak yet.
     /// </remarks>
     [HttpGet]
     [Authorize]

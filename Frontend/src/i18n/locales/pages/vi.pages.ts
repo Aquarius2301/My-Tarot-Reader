@@ -18,11 +18,14 @@ export const viPages = {
       heroUpgradePro: "Nâng Cấp PRO",
       heroLoginNow: "Đăng nhập ngay",
       streakTitle: "Điểm danh hàng ngày",
+      streakCycle: "Chu kỳ",
       streakSubtitle:
         "Điểm danh mỗi ngày để nhận xu trắng và duy trì chuỗi năng lượng",
-      streakCurrentStreak: "Chuỗi hiện tại",
-      streakLongestStreak: "Chuỗi dài nhất",
+      streakCurrentStreak: "Chuỗi liên tiếp hiện tại",
+      streakLongestStreak: "Kỷ lục của tôi",
+      streakNextReward: "Phần thưởng tiếp theo",
       streakDays: "ngày",
+      streakCoins: "xu",
       streakCheckIn: "Điểm danh",
       streakCheckedInToday: "Đã điểm danh hôm nay",
       streakCheckInSuccess: "Điểm danh thành công",
@@ -40,6 +43,16 @@ export const viPages = {
       streakDay5: "Ngày 5",
       streakDay6: "Ngày 6",
       streakDay7: "Ngày 7",
+      liveFeedTitle: "Hoạt động trực tiếp",
+      liveFeedEmpty: "Chưa có hoạt động nào gần đây.",
+      liveFeedDraw: "Một người dùng vừa rút một lá Tarot.",
+      liveFeedDrawWithCard:
+        "Một người dùng vừa rút lá {{card}} ({{orientation}}).",
+      liveFeedAiTarot: "Một người dùng vừa hoàn thành một lượt AI Tarot.",
+      liveFeedDeepTarot:
+        "Một người dùng vừa hoàn thành một lượt trải bài chuyên sâu.",
+      liveFeedDeepTarotWithSpread:
+        "Một người dùng vừa hoàn thành một lượt trải bài chuyên sâu: {{spread}}.",
     },
     tarot: {
       parentTitle: "Rút bài Tarot",

@@ -20,6 +20,7 @@ public class CheckInCommandHandler(
 ) : IRequestHandler<CheckInCommand, Unit>
 {
     private readonly StreakSetting _streakSetting = streakSetting.Value;
+    private readonly int _cycleLength = streakSetting.Value.DailyCheckInRewards.Count;
 
     public async Task<Unit> Handle(CheckInCommand request, CancellationToken cancellationToken)
     {
@@ -76,7 +77,7 @@ public class CheckInCommandHandler(
             // Consecutive day
             newCurrentStreak = streak.CurrentStreak + 1;
             newCycleDay = streak.CycleDay + 1;
-            if (newCycleDay > _streakSetting.CycleDays)
+            if (newCycleDay > _cycleLength)
             {
                 newCycleDay = 1;
             }
@@ -102,7 +103,7 @@ public class CheckInCommandHandler(
                         // Use saver
                         newCurrentStreak = streak.CurrentStreak + 1;
                         newCycleDay = streak.CycleDay + 1;
-                        if (newCycleDay > _streakSetting.CycleDays)
+                        if (newCycleDay > _cycleLength)
                         {
                             newCycleDay = 1;
                         }

@@ -1,14 +1,16 @@
+import type { ReactNode } from "react";
 import { Typography, theme } from "antd";
 
 const { Text } = Typography;
 
 export type StreakStatProps = {
+  icon?: ReactNode;
   label: string;
   value: number;
   unit: string;
 };
 
-export function StreakStat({ label, value, unit }: StreakStatProps) {
+export function StreakStat({ icon, label, value, unit }: StreakStatProps) {
   const { token } = theme.useToken();
 
   return (
@@ -16,16 +18,26 @@ export function StreakStat({ label, value, unit }: StreakStatProps) {
       <Text
         style={{
           display: "block",
-          fontSize: 24,
+          fontSize: 20,
           fontWeight: 700,
           color: token.colorPrimary,
           lineHeight: 1.2,
+          whiteSpace: "nowrap",
         }}
       >
         {value} {unit}
       </Text>
-      <Text type="secondary" style={{ fontSize: 12 }}>
-        {label}
+      <Text
+        style={{
+          display: "inline-flex",
+          alignItems: "center",
+          gap: 4,
+          fontSize: 12,
+          color: token.colorText,
+        }}
+      >
+        {icon}
+        <span style={{ opacity: 0.8 }}>{label}</span>
       </Text>
     </div>
   );
