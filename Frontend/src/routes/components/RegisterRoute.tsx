@@ -24,6 +24,7 @@ export default function RegisterRoute() {
       picture={data.picture}
       redCoins={data.redCoin}
       whiteCoins={data.whiteCoin}
+      isAdmin={data.role === "admin"}
     />
   );
 }

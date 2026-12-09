@@ -21,6 +21,11 @@ import {
   TwelveMonthsPage,
   CrossroadsPage,
 } from "@/pages/register";
+import {
+  AdminAiTarotSettingsPage,
+  AdminShopPackagesPage,
+  AdminStatisticsPage,
+} from "@/pages/admin";
 
 export const WEB_URL = {
   guestHome: "/guest",
@@ -155,5 +160,23 @@ export const registerRoutes: AppRoute[] = [
     titleKey: "page.shop.checkoutTitle",
     path: WEB_URL.shopCheckout + "/:orderId",
     component: ShopCheckoutPage,
+  },
+];
+
+export const adminRoutes: AppRoute[] = [
+  {
+    titleKey: "page.admin.statistics.title",
+    path: WEB_URL.adminStatistics,
+    component: AdminStatisticsPage,
+  },
+  {
+    titleKey: "page.admin.shopPackages.title",
+    path: WEB_URL.adminShopPackages,
+    component: AdminShopPackagesPage,
+  },
+  {
+    titleKey: "page.admin.aiTarotSettings.title",
+    path: WEB_URL.adminAiTarotSettings,
+    component: AdminAiTarotSettingsPage,
   },
 ];

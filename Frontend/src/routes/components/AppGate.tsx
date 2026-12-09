@@ -1,10 +1,16 @@
-import { Route, Routes, useLocation } from "react-router-dom";
-import { publicRoutes, registerRoutes, WEB_URL } from "./url.routes";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import {
+  adminRoutes,
+  publicRoutes,
+  registerRoutes,
+  WEB_URL,
+} from "./url.routes";
 import { useGetCurrentUser } from "@/hooks/api";
 import { AppLoading } from "@/components";
 import { NotFoundPage } from "@/pages/common";
 import GuestRoute from "./GuestRoute";
 import RegisterRoute from "./RegisterRoute";
+import AdminRoute from "./AdminRoute";
 import NotFoundLayoutRoute from "./NotFoundLayoutRoute";
 
 export default function AppGate() {
@@ -47,6 +53,16 @@ export default function AppGate() {
           return <Route key={r.path} path={r.path} element={<Component />} />;
         })}
       </Route>
+      <Route element={<AdminRoute />}>
+        {adminRoutes.map((r) => {
+          const Component = r.component;
+          return <Route key={r.path} path={r.path} element={<Component />} />;
+        })}
+      </Route>
+      <Route
+        path={WEB_URL.admin}
+        element={<Navigate to={WEB_URL.adminStatistics} replace />}
+      />
       <Route element={<NotFoundLayoutRoute user={data} />}>
         <Route key="*" path="*" element={<NotFoundPage />} />
       </Route>

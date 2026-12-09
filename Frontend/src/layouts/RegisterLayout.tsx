@@ -9,6 +9,7 @@ import {
   HistoryOutlined,
   WalletOutlined,
   ShoppingCartOutlined,
+  DashboardOutlined,
 } from "@ant-design/icons";
 
 type RegisterLayoutProps = {
@@ -17,6 +18,7 @@ type RegisterLayoutProps = {
   picture: string;
   redCoins: number;
   whiteCoins: number;
+  isAdmin?: boolean;
 };
 
 export function RegisterLayout({
@@ -25,6 +27,7 @@ export function RegisterLayout({
   picture,
   redCoins,
   whiteCoins,
+  isAdmin = false,
 }: RegisterLayoutProps) {
   const { t } = useTranslation();
 
@@ -102,6 +105,15 @@ export function RegisterLayout({
       label: t("page.shop.title"),
       icon: <ShoppingCartOutlined />,
     },
+    ...(isAdmin
+      ? [
+          {
+            key: WEB_URL.admin,
+            label: t("page.admin.title"),
+            icon: <DashboardOutlined />,
+          },
+        ]
+      : []),
   ];
 
   return (

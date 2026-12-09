@@ -11,7 +11,13 @@ export default function NotFoundLayoutRoute({
   }
 
   if (user.role === "admin") {
-    return <AdminLayout title="page.notFound.title" />;
+    return (
+      <AdminLayout
+        title="page.notFound.title"
+        displayName={user.fullName}
+        picture={user.picture}
+      />
+    );
   }
 
   return (
